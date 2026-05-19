@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Cultural Activities - Mid Peninsula</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #555;
+    --paper: #fafaf7;
+    --rule: #e6e3dc;
+    --kid: #1f7a4d;
+    --kid-soft: #e1f3e8;
+    --tween: #1c5cad;
+    --tween-soft: #e1ecf8;
+    --adult: #6a3091;
+    --adult-soft: #efe6f5;
+    --free: #b88c00;
+    --free-soft: #faf2d6;
+    --accent: #b03333;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 28px 96px; }
+  header.intro { border-bottom: 1px solid var(--rule); padding-bottom: 20px; margin-bottom: 28px; }
+  header.intro h1 { margin: 0 0 6px; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  header.intro .dates { color: var(--ink-soft); font-size: 14px; }
+  header.intro p.lede { margin: 14px 0 0; color: var(--ink-soft); max-width: 70ch; font-size: 15px; }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 28px;
+    padding: 14px 16px;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    align-items: center;
+  }
+  .filters strong { font-size: 13px; color: var(--ink-soft); margin-right: 4px; }
+  .filters button {
+    border: 1px solid var(--rule);
+    background: white;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    transition: all 0.12s ease;
+  }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+  h2.day {
+    margin: 32px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  h2.day .sub { font-weight: 400; text-transform: none; color: var(--ink-soft); font-size: 14px; margin-left: 10px; letter-spacing: 0; }
+
+  .event {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 10px 0;
+    transition: border-color 0.12s ease;
+  }
+  .event:hover { border-color: var(--ink); }
+  .event .top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  .event h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .event h3 a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+  .event h3 a:hover { border-bottom-color: var(--ink); }
+  .event .time { color: var(--ink-soft); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .event .where { color: var(--ink-soft); font-size: 14px; margin: 2px 0 8px; }
+  .event .desc { font-size: 14.5px; color: var(--ink); margin: 0 0 10px; }
+  .event .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .event .cta { margin: 12px 0 0; font-size: 14px; }
+  .event .cta a { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; }
+  .event .cta a:hover { border-bottom-color: var(--accent); }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .tag.kid { background: var(--kid-soft); color: var(--kid); }
+  .tag.tween { background: var(--tween-soft); color: var(--tween); }
+  .tag.adult { background: var(--adult-soft); color: var(--adult); }
+  .tag.free { background: var(--free-soft); color: var(--free); }
+  .tag.cat { background: #f0ede5; color: var(--ink-soft); }
+
+  .ongoing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .ongoing-grid .event { margin: 0; }
+
+  .callout {
+    background: white;
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout h3 { margin: 0 0 6px; font-size: 16px; }
+  .callout p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 13px; }
+  footer h3 { color: var(--ink); font-size: 14px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  footer ul { margin: 0 0 14px; padding-left: 18px; }
+  footer a { color: var(--ink-soft); }
+  footer a:hover { color: var(--accent); }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 16px 60px; }
+    header.intro h1 { font-size: 22px; }
+    .event h3 { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="intro">
+  <h1>Family Cultural Activities - Mid Peninsula</h1>
+  <div class="dates">May 19 to June 1, 2026</div>
+  <p class="lede">A curated slate of symphony, theater, lectures, museums, science, outdoor, and a few date-night picks. Most are kid-friendly and many are free. Refreshed every Sunday morning.</p>
+  <div class="legend">
+    <span><span class="tag kid">Kid-friendly</span> good for both kids</span>
+    <span><span class="tag tween">Tween+</span> better for the 11-year-old</span>
+    <span><span class="tag adult">Date night</span> adults only or 21+</span>
+    <span><span class="tag free">Free</span> no ticket required</span>
+  </div>
+</header>
+
+<div class="filters" id="filters">
+  <strong>Filter:</strong>
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="kid">Kid-friendly</button>
+  <button data-filter="tween">Tween+</button>
+  <button data-filter="adult">Date night</button>
+  <button data-filter="free">Free</button>
+  <button data-filter="music">Music</button>
+  <button data-filter="theater">Theater</button>
+  <button data-filter="museum">Museum / science</button>
+  <button data-filter="talk">Talks &amp; books</button>
+  <button data-filter="outdoor">Outdoor</button>
+</div>
+
+<!-- ============================== -->
+<!-- TUE MAY 19 -->
+<!-- ============================== -->
+<h2 class="day">Tuesday, May 19 <span class="sub">today</span></h2>
+
+<div class="event" data-tags="kid free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/riko-suzuki-piano-recital" target="_blank" rel="noopener">Freshman Piano Recital: Riko Suzuki</a></h3>
+    <span class="time">2:30 pm</span>
+  </div>
+  <div class="where">Campbell Recital Hall, Stanford</div>
+  <p class="desc">A free student piano recital. Short format, easy first taste of classical music for the kids.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/riko-suzuki-piano-recital" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="adult music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/bts-world-tour-at-the-stanford-stadium" target="_blank" rel="noopener">BTS World Tour: Arirang</a></h3>
+    <span class="time">7:00 pm</span>
+  </div>
+  <div class="where">Stanford Stadium</div>
+  <p class="desc">Major K-pop concert at Stanford Stadium. Expect heavy traffic on campus this evening.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/bts-world-tour-at-the-stanford-stadium" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- WED MAY 20 -->
+<!-- ============================== -->
+<h2 class="day">Wednesday, May 20</h2>
+
+<div class="event" data-tags="kid free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/noon-arul-spring" target="_blank" rel="noopener">Noon Concert: Piano Students of Kumaran Arul</a></h3>
+    <span class="time">12:30 pm</span>
+  </div>
+  <div class="where">Campbell Recital Hall, Stanford</div>
+  <p class="desc">A free lunchtime piano concert by Stanford students. Great drop-in if you happen to be near campus.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/noon-arul-spring" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="adult talk">
+  <div class="top">
+    <h3><a href="https://www.keplers.org/upcoming-events-internal/karen-nelson" target="_blank" rel="noopener">Karen Nelson with Pam Houston</a></h3>
+    <span class="time">7:00 pm</span>
+  </div>
+  <div class="where">Kepler's Books, Menlo Park</div>
+  <p class="desc">Novelist Karen Nelson in conversation about her new thriller, The Last Summer at Feather River.</p>
+  <div class="tags"><span class="tag adult">Date night</span><span class="tag cat">Books</span></div>
+  <p class="cta"><a href="https://www.keplers.org/upcoming-events-internal/karen-nelson" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- THU MAY 21 -->
+<!-- ============================== -->
+<h2 class="day">Thursday, May 21</h2>
+
+<div class="event" data-tags="kid free outdoor">
+  <div class="top">
+    <h3><a href="https://www.sancarloschamber.org/" target="_blank" rel="noopener">Hot Harvest Nights, San Carlos Farmers Market</a></h3>
+    <span class="time">4:00 to 8:00 pm</span>
+  </div>
+  <div class="where">700 block of Laurel Street, downtown San Carlos</div>
+  <p class="desc">Weekly downtown street market with produce, food vendors, arts, crafts, and live music. Walking distance from home.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://www.sancarloschamber.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/harp-stuio-recital-spr26" target="_blank" rel="noopener">Harp Studio Recital, Dan Levitan</a></h3>
+    <span class="time">7:30 pm</span>
+  </div>
+  <div class="where">Braun Music Center, Room 103, Stanford</div>
+  <p class="desc">A free student harp recital. Quieter and intimate. Better for the older kid.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/harp-stuio-recital-spr26" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="adult talk">
+  <div class="top">
+    <h3><a href="https://www.keplers.org/upcoming-events-internal/alvin-roth" target="_blank" rel="noopener">Alvin Roth (Nobel laureate) with Paul Milgrom</a></h3>
+    <span class="time">7:00 pm</span>
+  </div>
+  <div class="where">Kepler's Books, Menlo Park</div>
+  <p class="desc">Two Nobel-winning economists in conversation about market design and institutional failure. Sharp intellectual pick for date night.</p>
+  <div class="tags"><span class="tag adult">Date night</span><span class="tag cat">Talks</span></div>
+  <p class="cta"><a href="https://www.keplers.org/upcoming-events-internal/alvin-roth" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="adult museum">
+  <div class="top">
+    <h3><a href="https://la-soiree-cardinale-2026.eventbrite.com/" target="_blank" rel="noopener">La Soirée Cardinale 2026</a></h3>
+    <span class="time">7:00 to 10:00 pm</span>
+  </div>
+  <div class="where">Cantor Arts Center, Stanford</div>
+  <p class="desc">Annual evening reception at the Cantor. Registration required.</p>
+  <div class="tags"><span class="tag adult">Date night</span><span class="tag cat">Museum</span></div>
+  <p class="cta"><a href="https://la-soiree-cardinale-2026.eventbrite.com/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- FRI MAY 22 -->
+<!-- ============================== -->
+<h2 class="day">Friday, May 22</h2>
+
+<div class="event" data-tags="tween free talk">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/ccrma-symposium-music-and-brain-2026-1" target="_blank" rel="noopener">CCRMA Symposium: Music and the Brain, Day 1</a></h3>
+    <span class="time">12:00 to 9:00 pm</span>
+  </div>
+  <div class="where">The Knoll, CCRMA Stage, Stanford</div>
+  <p class="desc">Free all-day symposium on how music works in the brain. Drop in for a session. Good intellectual stretch for the 11-year-old.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Talks</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/ccrma-symposium-music-and-brain-2026-1" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/noon-costanza-spring" target="_blank" rel="noopener">Noon Concert: Cello Students of Christopher Costanza</a></h3>
+    <span class="time">12:30 pm</span>
+  </div>
+  <div class="where">Campbell Recital Hall, Stanford</div>
+  <p class="desc">Free lunchtime cello concert.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/noon-costanza-spring" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/sjo-spring26" target="_blank" rel="noopener">Stanford Jazz Orchestra with Warren Wolf</a></h3>
+    <span class="time">7:30 pm</span>
+  </div>
+  <div class="where">Bing Concert Hall, Stanford</div>
+  <p class="desc">The Stanford Jazz Orchestra hosts vibraphonist Warren Wolf. $32 to $37. Great gateway concert for the older kid.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/sjo-spring26" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="museum free">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/copy-of-public-tour-auguste-rodin" target="_blank" rel="noopener">Cantor Arts Center docent tours</a></h3>
+    <span class="time">11:30 am Rodin tour, 1:00 pm highlights, 2:00 pm Jeremy Frey gallery talk</span>
+  </div>
+  <div class="where">Cantor Arts Center, Stanford</div>
+  <p class="desc">Three free guided tours on Friday afternoons. The Rodin sculpture tour is a strong intro to art history for kids. Also runs Saturday.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Museum</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/copy-of-public-tour-auguste-rodin" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- SAT MAY 23 -->
+<!-- ============================== -->
+<h2 class="day">Saturday, May 23</h2>
+
+<div class="event" data-tags="kid museum">
+  <div class="top">
+    <h3><a href="https://www.hiller.org/" target="_blank" rel="noopener">Weekend Drone Plex and Flight Sim Zone</a></h3>
+    <span class="time">10:30 am to 3:00 pm</span>
+  </div>
+  <div class="where">Hiller Aviation Museum, San Carlos</div>
+  <p class="desc">Drone obstacle course, flight simulators, and the Invention Lab. Included with museum admission.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Science</span></div>
+  <p class="cta"><a href="https://www.hiller.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween free talk">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/ccrma-symposium-music-and-brain-2026-2" target="_blank" rel="noopener">CCRMA Symposium: Music and the Brain, Day 2</a></h3>
+    <span class="time">10:00 am to 5:00 pm</span>
+  </div>
+  <div class="where">The Knoll, CCRMA Stage, Stanford</div>
+  <p class="desc">Day two of the music-and-brain symposium. Drop in for any session.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Talks</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/ccrma-symposium-music-and-brain-2026-2" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/ava-yeh-percussion-recital" target="_blank" rel="noopener">Student Recital: Ava Yeh, harp</a></h3>
+    <span class="time">2:30 pm</span>
+  </div>
+  <div class="where">Braun Rehearsal Hall, Stanford</div>
+  <p class="desc">Free student harp recital, short and intimate.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/ava-yeh-percussion-recital" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/michael-murakami-capstone-concert" target="_blank" rel="noopener">Capstone Concert: Michael Murakami, WINDOWS</a></h3>
+    <span class="time">7:30 pm</span>
+  </div>
+  <div class="where">Campbell Recital Hall, Stanford</div>
+  <p class="desc">Senior capstone concert. A composer presenting his own work. Compelling for a curious tween.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/michael-murakami-capstone-concert" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- SUN MAY 24 -->
+<!-- ============================== -->
+<h2 class="day">Sunday, May 24</h2>
+
+<div class="event" data-tags="kid museum">
+  <div class="top">
+    <h3><a href="https://www.hiller.org/" target="_blank" rel="noopener">Straw Rocket Workshop</a></h3>
+    <span class="time">11:00 am to 12:00 pm</span>
+  </div>
+  <div class="where">Hiller Aviation Museum, San Carlos</div>
+  <p class="desc">Hands-on workshop building straw rockets. Kids design, build, launch. Right in your neighborhood.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Science</span></div>
+  <p class="cta"><a href="https://www.hiller.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/concert-of-piano-trios" target="_blank" rel="noopener">A Concert of Piano Trios</a></h3>
+    <span class="time">2:30 pm</span>
+  </div>
+  <div class="where">Campbell Recital Hall, Stanford</div>
+  <p class="desc">Free Sunday afternoon chamber music.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/concert-of-piano-trios" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/ariel-chien-freshman-recital" target="_blank" rel="noopener">Freshman Recital: Ariel Chien, piano</a></h3>
+    <span class="time">7:00 pm</span>
+  </div>
+  <div class="where">Campbell Recital Hall, Stanford</div>
+  <p class="desc">Evening student piano recital.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/ariel-chien-freshman-recital" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- MON MAY 25 (MEMORIAL DAY) -->
+<!-- ============================== -->
+<h2 class="day">Monday, May 25 <span class="sub">Memorial Day</span></h2>
+
+<div class="event" data-tags="kid free outdoor">
+  <div class="top">
+    <h3><a href="https://www.hillsborough.net/281/Annual-Memorial-Day-Event" target="_blank" rel="noopener">Hillsborough Memorial Day Parade and Music Festival</a></h3>
+    <span class="time">10:00 am parade, festival to 2:30 pm</span>
+  </div>
+  <div class="where">North School Field, Hillsborough</div>
+  <p class="desc">A real small-town parade. Walk from Town Hall along Floribunda. Music festival, food trucks, petting zoo, and carnival on the field after. Free shuttle from Crocker Middle and North Elementary.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://www.hillsborough.net/281/Annual-Memorial-Day-Event" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid free outdoor">
+  <div class="top">
+    <h3><a href="https://www.redwoodcity.org/" target="_blank" rel="noopener">Redwood City Memorial Day Observance</a></h3>
+    <span class="time">Morning, check city site for time</span>
+  </div>
+  <div class="where">Historic Union Cemetery, Redwood City</div>
+  <p class="desc">Flags and flowers on veterans' graves, Sequoia High choir, and a keynote. Quiet, meaningful, brief enough for young kids.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://www.redwoodcity.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="adult">
+  <div class="top">
+    <h3><a href="https://www.hiller.org/" target="_blank" rel="noopener">Soar and Restore wellness series</a></h3>
+    <span class="time">6:00 to 7:00 pm</span>
+  </div>
+  <div class="where">Hiller Aviation Museum, San Carlos</div>
+  <p class="desc">Evening wellness session at the museum. Adults focused.</p>
+  <div class="tags"><span class="tag adult">Date night</span><span class="tag cat">Wellness</span></div>
+  <p class="cta"><a href="https://www.hiller.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- WED MAY 27 -->
+<!-- ============================== -->
+<h2 class="day">Wednesday, May 27</h2>
+
+<div class="event" data-tags="tween free talk">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/cmems-birgit-lodes-presents-voicing-the-family-mourning-consolation-and-identificatory-singing-in-o-mater-nostra-for-queen-anna" target="_blank" rel="noopener">CMEMS lecture: Birgit Lodes on Voicing the Family</a></h3>
+    <span class="time">12:00 to 1:15 pm</span>
+  </div>
+  <div class="where">Pigott Hall, Room 252, Stanford</div>
+  <p class="desc">A free Stanford medieval and early modern studies lecture on mourning and singing in a Renaissance work. Niche, but the kind of thing the older kid might find weirdly fascinating.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Talks</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/cmems-birgit-lodes-presents-voicing-the-family-mourning-consolation-and-identificatory-singing-in-o-mater-nostra-for-queen-anna" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/noon-masur-spring" target="_blank" rel="noopener">Noon Concert: Piano Students of Melinda Lee Masur</a></h3>
+    <span class="time">12:30 pm</span>
+  </div>
+  <div class="where">Campbell Recital Hall, Stanford</div>
+  <p class="desc">Free lunchtime piano students concert.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/noon-masur-spring" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/university-singers-spring26" target="_blank" rel="noopener">Stanford University Singers: The Glory of the French Baroque</a></h3>
+    <span class="time">7:30 pm</span>
+  </div>
+  <div class="where">Memorial Church, Stanford</div>
+  <p class="desc">A choral concert of French Baroque sacred music in Stanford's Memorial Church. $27 to $32. Memorable setting, even if the kids tire of the music.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/university-singers-spring26" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- THU MAY 28 -->
+<!-- ============================== -->
+<h2 class="day">Thursday, May 28</h2>
+
+<div class="event" data-tags="kid free outdoor">
+  <div class="top">
+    <h3><a href="https://www.sancarloschamber.org/" target="_blank" rel="noopener">Hot Harvest Nights, San Carlos Farmers Market</a></h3>
+    <span class="time">4:00 to 8:00 pm</span>
+  </div>
+  <div class="where">700 block of Laurel Street, downtown San Carlos</div>
+  <p class="desc">Walk over after school. Live band, food, kids running around with neighbors.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://www.sancarloschamber.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween free talk">
+  <div class="top">
+    <h3><a href="https://www.keplers.org/upcoming-events-internal/story-is-the-thing-summer-2026" target="_blank" rel="noopener">Story Is the Thing reading series</a></h3>
+    <span class="time">6:00 to 7:30 pm</span>
+  </div>
+  <div class="where">Kepler's Books, Menlo Park</div>
+  <p class="desc">Free quarterly reading series with four local authors reading short pieces. A good first exposure to live literary readings for a curious 11-year-old.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Books</span></div>
+  <p class="cta"><a href="https://www.keplers.org/upcoming-events-internal/story-is-the-thing-summer-2026" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/ethan-cobb-senior-recital" target="_blank" rel="noopener">Graduation Recital: Ethan Cobb, cello</a></h3>
+    <span class="time">5:30 to 7:00 pm</span>
+  </div>
+  <div class="where">Dinkelspiel Auditorium, Stanford</div>
+  <p class="desc">Free senior cello recital.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/ethan-cobb-senior-recital" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- FRI MAY 29 -->
+<!-- ============================== -->
+<h2 class="day">Friday, May 29</h2>
+
+<div class="event" data-tags="kid free music outdoor">
+  <div class="top">
+    <h3><a href="https://www.redwoodcity.org/musiconthesquare" target="_blank" rel="noopener">Music on the Square season kickoff: Carnaval (Santana tribute)</a></h3>
+    <span class="time">6:00 to 8:00 pm</span>
+  </div>
+  <div class="where">Courthouse Square, downtown Redwood City</div>
+  <p class="desc">Opening night of the 20th year of Music on the Square. Free Friday concerts every week through summer. Bring a blanket, grab food from a nearby restaurant. The kickoff is a Santana tribute band.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Music</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://www.redwoodcity.org/musiconthesquare" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid theater">
+  <div class="top">
+    <h3><a href="https://app.arts-people.com/index.php?ticketing=scct" target="_blank" rel="noopener">The 25th Annual Putnam County Spelling Bee</a></h3>
+    <span class="time">7:00 pm</span>
+  </div>
+  <div class="where">Florence Moore Auditorium, Menlo College, Atherton</div>
+  <p class="desc">San Carlos Children's Theater stages the funny, big-hearted musical about middle schoolers in a spelling bee. Cast is ages 1 to 18. Also May 30 evening and May 31 matinee.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Theater</span></div>
+  <p class="cta"><a href="https://app.arts-people.com/index.php?ticketing=scct" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="adult talk">
+  <div class="top">
+    <h3><a href="https://www.keplers.org/upcoming-events-internal/theo-baker" target="_blank" rel="noopener">This Is Now with Angie Coiro: Theo Baker</a></h3>
+    <span class="time">6:00 to 7:00 pm</span>
+  </div>
+  <div class="where">Kepler's Books, Menlo Park</div>
+  <p class="desc">Pulitzer-winning student journalist Theo Baker on his investigation that led to a Stanford president's resignation.</p>
+  <div class="tags"><span class="tag adult">Date night</span><span class="tag cat">Talks</span></div>
+  <p class="cta"><a href="https://www.keplers.org/upcoming-events-internal/theo-baker" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="adult music">
+  <div class="top">
+    <h3><a href="https://events.sulekha.com/music-masti-memories-by-sudesh-and-anuradha_event-in_redwood-city-ca_398971" target="_blank" rel="noopener">Music Masti Memories by Sudesh and Anuradha</a></h3>
+    <span class="time">Evening, see ticket page</span>
+  </div>
+  <div class="where">Fox Theatre, Redwood City</div>
+  <p class="desc">Hindi music concert at the Fox.</p>
+  <div class="tags"><span class="tag adult">Date night</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.sulekha.com/music-masti-memories-by-sudesh-and-anuradha_event-in_redwood-city-ca_398971" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- SAT MAY 30 -->
+<!-- ============================== -->
+<h2 class="day">Saturday, May 30</h2>
+
+<div class="event" data-tags="kid museum">
+  <div class="top">
+    <h3><a href="https://www.hiller.org/event/open-cockpit-day/" target="_blank" rel="noopener">Open Cockpit Day at Hiller</a></h3>
+    <span class="time">10:00 am to 12:00 pm</span>
+  </div>
+  <div class="where">Hiller Aviation Museum, San Carlos</div>
+  <p class="desc">A few of the museum's aircraft swing their canopies open so kids can climb in and see the controls. Tied for best in-neighborhood pick of the two weeks.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Science</span></div>
+  <p class="cta"><a href="https://www.hiller.org/event/open-cockpit-day/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid free music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/concert-of-piano-trios-2" target="_blank" rel="noopener">Piano Trios of Brahms and Chausson</a></h3>
+    <span class="time">11:00 am to 12:30 pm</span>
+  </div>
+  <div class="where">Campbell Recital Hall, Stanford</div>
+  <p class="desc">Free morning chamber music. Pair it with a campus walk.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/concert-of-piano-trios-2" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween talk">
+  <div class="top">
+    <h3><a href="https://www.keplers.org/upcoming-events-internal/kevin-wilson" target="_blank" rel="noopener">Kevin Wilson with Kate Folk</a></h3>
+    <span class="time">4:00 to 5:00 pm</span>
+  </div>
+  <div class="where">Kepler's Books, Menlo Park</div>
+  <p class="desc">Bestselling novelist Kevin Wilson on his new road-trip novel. Wilson writes with a lot of warmth and quirk. Could work for an older middle-grade reader who is willing to sit and listen.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag cat">Books</span></div>
+  <p class="cta"><a href="https://www.keplers.org/upcoming-events-internal/kevin-wilson" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween music">
+  <div class="top">
+    <h3><a href="https://events.stanford.edu/event/wind-symphony-spring26" target="_blank" rel="noopener">Stanford Wind Symphony</a></h3>
+    <span class="time">7:30 to 9:00 pm</span>
+  </div>
+  <div class="where">Bing Concert Hall, Stanford</div>
+  <p class="desc">The full wind symphony in Stanford's signature concert hall. $32 to $37. Big sound, accessible for the older kid.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://events.stanford.edu/event/wind-symphony-spring26" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween music">
+  <div class="top">
+    <h3><a href="https://redwoodsymphony.org/concert/a-little-night-music-in-concert/" target="_blank" rel="noopener">Redwood Symphony: A Little Night Music in concert</a></h3>
+    <span class="time">7:30 pm</span>
+  </div>
+  <div class="where">Cañada College Main Theater, Redwood City</div>
+  <p class="desc">West Coast premiere of a new opera-orchestra arrangement of Sondheim's A Little Night Music, by the show's original orchestrator. A real treat for any Sondheim fan.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag cat">Music</span></div>
+  <p class="cta"><a href="https://redwoodsymphony.org/concert/a-little-night-music-in-concert/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid theater">
+  <div class="top">
+    <h3><a href="https://app.arts-people.com/index.php?ticketing=scct" target="_blank" rel="noopener">25th Annual Putnam County Spelling Bee</a></h3>
+    <span class="time">7:00 pm</span>
+  </div>
+  <div class="where">Florence Moore Auditorium, Menlo College, Atherton</div>
+  <p class="desc">San Carlos Children's Theater. See Friday entry.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Theater</span></div>
+  <p class="cta"><a href="https://app.arts-people.com/index.php?ticketing=scct" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- SUN MAY 31 -->
+<!-- ============================== -->
+<h2 class="day">Sunday, May 31</h2>
+
+<div class="event" data-tags="kid theater">
+  <div class="top">
+    <h3><a href="https://app.arts-people.com/index.php?ticketing=scct" target="_blank" rel="noopener">25th Annual Putnam County Spelling Bee (matinee)</a></h3>
+    <span class="time">1:00 pm</span>
+  </div>
+  <div class="where">Florence Moore Auditorium, Menlo College, Atherton</div>
+  <p class="desc">Family matinee. Best of the three showings for a younger kid.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Theater</span></div>
+  <p class="cta"><a href="https://app.arts-people.com/index.php?ticketing=scct" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="kid museum">
+  <div class="top">
+    <h3><a href="https://www.hiller.org/" target="_blank" rel="noopener">Glider Discovery</a></h3>
+    <span class="time">Day, see Hiller calendar</span>
+  </div>
+  <div class="where">Hiller Aviation Museum, San Carlos</div>
+  <p class="desc">Kids learn airplane parts, help build a full-size Penguin airplane, assemble a balsa-wood glider, and fly it outside in the courtyard.</p>
+  <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Science</span></div>
+  <p class="cta"><a href="https://www.hiller.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="tween free talk">
+  <div class="top">
+    <h3><a href="https://smcl.bibliocommons.com/v2/events" target="_blank" rel="noopener">One Book, One Coast: They Called Us Enemy by George Takei</a></h3>
+    <span class="time">2:00 to 4:00 pm</span>
+  </div>
+  <div class="where">San Mateo County Libraries (check branch)</div>
+  <p class="desc">Group read of George Takei's graphic memoir about the Japanese American internment camps. Important history, told in comics form. A real teachable moment for the older kid.</p>
+  <div class="tags"><span class="tag tween">Tween+</span><span class="tag free">Free</span><span class="tag cat">Books</span></div>
+  <p class="cta"><a href="https://smcl.bibliocommons.com/v2/events" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<div class="event" data-tags="adult talk">
+  <div class="top">
+    <h3><a href="https://rooster-t-feathers.seatengine-sites.com/events" target="_blank" rel="noopener">Silicon Valley Pun Competition</a></h3>
+    <span class="time">Evening, 21+</span>
+  </div>
+  <div class="where">Rooster T. Feathers Comedy Club, Sunnyvale</div>
+  <p class="desc">A pun competition is exactly what it sounds like. 21+, two-item minimum. Worth the drive on a rare kid-free night.</p>
+  <div class="tags"><span class="tag adult">Date night</span><span class="tag cat">Comedy</span></div>
+  <p class="cta"><a href="https://rooster-t-feathers.seatengine-sites.com/events" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- MON JUN 1 -->
+<!-- ============================== -->
+<h2 class="day">Monday, June 1</h2>
+
+<div class="event" data-tags="adult talk">
+  <div class="top">
+    <h3><a href="https://www.keplers.org/upcoming-events-internal/bookclub-2026" target="_blank" rel="noopener">Deep Cuts Book Club: coming of age novels</a></h3>
+    <span class="time">6:00 pm</span>
+  </div>
+  <div class="where">Kepler's Books, Menlo Park</div>
+  <p class="desc">Quarterly book club discussion focused on four coming-of-age novels.</p>
+  <div class="tags"><span class="tag adult">Date night</span><span class="tag cat">Books</span></div>
+  <p class="cta"><a href="https://www.keplers.org/upcoming-events-internal/bookclub-2026" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+</div>
+
+<!-- ============================== -->
+<!-- ONGOING & DROP-IN -->
+<!-- ============================== -->
+<h2 class="day">Open the whole two weeks <span class="sub">drop-in, no event ticket needed</span></h2>
+
+<div class="ongoing-grid">
+
+  <div class="event" data-tags="kid museum">
+    <div class="top"><h3><a href="https://www.curiodyssey.org/visit/" target="_blank" rel="noopener">CuriOdyssey</a></h3></div>
+    <div class="where">Coyote Point, San Mateo &middot; daily 10 to 5</div>
+    <p class="desc">Hands-on science exhibits plus a small wildlife center. $24.95 adult, $19.95 kid, $6 parking. Open Memorial Day.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Science</span></div>
+  <p class="cta"><a href="https://www.curiodyssey.org/visit/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid museum">
+    <div class="top"><h3><a href="https://www.hiller.org/" target="_blank" rel="noopener">Hiller Aviation Museum</a></h3></div>
+    <div class="where">San Carlos &middot; daily 10 to 5</div>
+    <p class="desc">Weekend Drone Plex, Flight Sim Zone, Invention Lab, and the FMX flight simulator run 10:30 to 3 Saturdays and Sundays.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Science</span></div>
+  <p class="cta"><a href="https://www.hiller.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid museum">
+    <div class="top"><h3><a href="https://www.paloaltozoo.org/Visit" target="_blank" rel="noopener">Palo Alto Junior Museum and Zoo</a></h3></div>
+    <div class="where">Palo Alto &middot; Tue to Sun, 10 to 5</div>
+    <p class="desc">Science exhibits plus a small zoo with raccoons, meerkats, tortoises, flamingos, macaws. Buy tickets in advance. Geared to ages 3 to 11. The almost-eight-year-old is in the sweet spot.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Science</span></div>
+  <p class="cta"><a href="https://www.paloaltozoo.org/Visit" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid museum free">
+    <div class="top"><h3><a href="https://museum.stanford.edu/" target="_blank" rel="noopener">Cantor Arts Center</a></h3></div>
+    <div class="where">Stanford campus &middot; Wed to Sun</div>
+    <p class="desc">Always free. Current shows include Jeremy Frey woven baskets, Miljohn Ruperto, plus archive rooms on Ester Hernandez and Ruth Asawa. Friday and Saturday docent tours.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Museum</span></div>
+  <p class="cta"><a href="https://museum.stanford.edu/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid outdoor">
+    <div class="top"><h3><a href="https://filoli.org/" target="_blank" rel="noopener">Filoli Historic House and Garden</a></h3></div>
+    <div class="where">Woodside &middot; daily 10 to 5</div>
+    <p class="desc">A Georgian mansion, 16 acres of formal English gardens, an orchard, and eight miles of preserve trails. Around $38 adult, $29 kid. Book ahead, it sells out.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://filoli.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid outdoor free">
+    <div class="top"><h3><a href="https://www.sfpuc.gov/learning/come-visit/pulgas-water-temple" target="_blank" rel="noopener">Pulgas Water Temple</a></h3></div>
+    <div class="where">Cañada Road, Redwood City &middot; weekdays 9 to 5</div>
+    <p class="desc">A 1934 neoclassical temple over the end of the Hetch Hetchy aqueduct. Free, quiet, beautiful. Drive in only on weekdays. Walk or bike in on weekends and holidays.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://www.sfpuc.gov/learning/come-visit/pulgas-water-temple" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid outdoor free">
+    <div class="top"><h3><a href="https://www.smcgov.org/parks/coyote-point-recreation-area" target="_blank" rel="noopener">Coyote Point Recreation Area</a></h3></div>
+    <div class="where">San Mateo</div>
+    <p class="desc">Magic Mountain castle playground, picnic lawns, bike pump track (open through June 10), Bay Trail access, windsurfing rentals from the Boat Shed. Free to walk in, paid parking.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://www.smcgov.org/parks/coyote-point-recreation-area" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid outdoor free">
+    <div class="top"><h3><a href="https://www.fostercity.org/parksrec/page/leo-j-ryan-park" target="_blank" rel="noopener">Kiddos ChuChu trackless train, Leo J. Ryan Park</a></h3></div>
+    <div class="where">Foster City &middot; Wed evenings 5 to 9, Sat and Sun 10 to 8</div>
+    <p class="desc">A small kid-scale train ride along the lagoon. Better fit for the almost-eight-year-old. Free Friday night live music at the amphitheater starts in summer.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Outdoor</span></div>
+  <p class="cta"><a href="https://www.fostercity.org/parksrec/page/leo-j-ryan-park" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="tween museum">
+    <div class="top"><h3><a href="https://stanfordtheatre.org/" target="_blank" rel="noopener">Stanford Theatre, Hitchcock Festival</a></h3></div>
+    <div class="where">University Ave, Palo Alto &middot; through May 31</div>
+    <p class="desc">A 1925 restored movie palace running an Alfred Hitchcock festival. Double features with the Wurlitzer organ between films. Better for the older kid given Hitchcock content.</p>
+    <div class="tags"><span class="tag tween">Tween+</span><span class="tag cat">Film</span></div>
+  <p class="cta"><a href="https://stanfordtheatre.org/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid free outdoor">
+    <div class="top"><h3><a href="https://collegeofsanmateo.edu/astronomy/" target="_blank" rel="noopener">College of San Mateo Planetarium</a></h3></div>
+    <div class="where">College of San Mateo</div>
+    <p class="desc">Free Sky Tonight planetarium shows on the second Friday of each month at 7 and 8 pm. Outside this two-week window, but worth bookmarking for June 12. Kids 5+ welcome, first come first served, 95 seats.</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag free">Free</span><span class="tag cat">Science</span></div>
+  <p class="cta"><a href="https://collegeofsanmateo.edu/astronomy/" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+  <div class="event" data-tags="kid">
+    <div class="top"><h3><a href="https://gamekastle.com/pages/redwood-city-ca" target="_blank" rel="noopener">Game Kastle Redwood City</a></h3></div>
+    <div class="where">340 Walnut Street, Redwood City</div>
+    <p class="desc">Local game store, open daily. Pokemon trade and play Sunday afternoons (call ahead, league status was listed as inactive at last check, but the store is open and Pokemon TCG product is in stock).</p>
+    <div class="tags"><span class="tag kid">Kid-friendly</span><span class="tag cat">Games</span></div>
+  <p class="cta"><a href="https://gamekastle.com/pages/redwood-city-ca" target="_blank" rel="noopener">Tickets and info &rarr;</a></p>
+  </div>
+
+</div>
+
+<!-- ============================== -->
+<!-- CALLOUTS -->
+<!-- ============================== -->
+
+<div class="callout">
+  <h3>About Memorial Day weekend camping</h3>
+  <p>San Mateo County Memorial Park (Pescadero) and Huddart Park (Woodside) book up months ahead for Memorial Day. Worth a quick check at <a href="https://www.smcgov.org/parks/make-reservation" target="_blank" rel="noopener">smcgov.org/parks/make-reservation</a> for cancellations, or call (650) 363-4021. Memorial Park has 126 sites across Azalea Flat and Sequoia Flat. For a less-committed taste of camping, Huddart and Wunderlich Parks have day-use picnic areas and easy trails.</p>
+</div>
+
+<div class="callout">
+  <h3>Looking ahead, just past the window</h3>
+  <p>Two big things start the week after. <strong>Movies on the Square</strong> begins June 4 with free family-friendly double features every Thursday at Courthouse Square in Redwood City. <strong>San Mateo County Fair</strong> runs June 5 to 14 at the San Mateo Event Center, with kids 12 and under free on Friday June 12.</p>
+</div>
+
+<!-- ============================== -->
+<!-- FOOTER / SOURCES -->
+<!-- ============================== -->
+<footer>
+  <h3>How to refresh this</h3>
+  <p>Ask me to rerun the family cultural roundup. I will pull a fresh two-week list and rewrite this file. Best cadence is once a week, on Sunday or Monday.</p>
+
+  <h3 style="margin-top:24px;">Sources</h3>
+  <ul>
+    <li><a href="https://events.stanford.edu/department/stanford_live/calendar" target="_blank" rel="noopener">Stanford Live calendar</a></li>
+    <li><a href="https://events.stanford.edu/department/department_of_music/calendar" target="_blank" rel="noopener">Stanford Department of Music calendar</a></li>
+    <li><a href="https://events.stanford.edu/department/cantor_arts_center/calendar" target="_blank" rel="noopener">Cantor Arts Center calendar</a></li>
+    <li><a href="https://www.keplers.org/upcoming-events" target="_blank" rel="noopener">Kepler's Books upcoming events</a></li>
+    <li><a href="https://www.hiller.org/calendar/" target="_blank" rel="noopener">Hiller Aviation Museum calendar</a></li>
+    <li><a href="https://www.curiodyssey.org/visit/" target="_blank" rel="noopener">CuriOdyssey</a></li>
+    <li><a href="https://filoli.org/" target="_blank" rel="noopener">Filoli</a></li>
+    <li><a href="https://www.paloaltozoo.org/" target="_blank" rel="noopener">Palo Alto Junior Museum and Zoo</a></li>
+    <li><a href="https://www.sancarloschildrenstheater.com/" target="_blank" rel="noopener">San Carlos Children's Theater</a></li>
+    <li><a href="https://redwoodsymphony.org/" target="_blank" rel="noopener">Redwood Symphony</a></li>
+    <li><a href="https://www.redwoodcity.org/musiconthesquare" target="_blank" rel="noopener">Music on the Square, Redwood City</a></li>
+    <li><a href="https://www.redwoodcity.org/residents/redwood-city-events/movies" target="_blank" rel="noopener">Movies on the Square, Redwood City</a></li>
+    <li><a href="https://www.hillsborough.net/281/Annual-Memorial-Day-Event" target="_blank" rel="noopener">Hillsborough Memorial Day Parade and Festival</a></li>
+    <li><a href="https://sanmateocountyfair.com/" target="_blank" rel="noopener">San Mateo County Fair</a></li>
+    <li><a href="https://www.smcgov.org/parks" target="_blank" rel="noopener">San Mateo County Parks</a></li>
+    <li><a href="https://rooster-t-feathers.seatengine-sites.com/" target="_blank" rel="noopener">Rooster T. Feathers Comedy Club (21+)</a></li>
+    <li><a href="https://stanfordtheatre.org/" target="_blank" rel="noopener">Stanford Theatre</a></li>
+    <li><a href="https://collegeofsanmateo.edu/astronomy/" target="_blank" rel="noopener">College of San Mateo Astronomy and Planetarium</a></li>
+    <li><a href="https://www.sfpuc.gov/learning/come-visit/pulgas-water-temple" target="_blank" rel="noopener">Pulgas Water Temple</a></li>
+    <li><a href="https://www.sancarloschamber.org/" target="_blank" rel="noopener">San Carlos Hot Harvest Nights</a></li>
+  </ul>
+
+  <h3 style="margin-top:24px;">Known gaps</h3>
+  <ul>
+    <li>San Mateo County Parks ranger-led walks: the parks events page returned no listings at fetch time. Worth a direct call to (650) 363-4021 for naturalist programs.</li>
+    <li>TheatreWorks Silicon Valley has no mainstage show in this two-week window. Come From Away closed May 10. Their next production starts later in June.</li>
+    <li>Broadway by the Bay site was unreachable at fetch time. Last known season info pointed at the Fox Theatre, Redwood City. Check directly if interested.</li>
+    <li>Peninsula Symphony has no concert in this window. Next is the free June 13 summer concert at Grant Park, Los Altos.</li>
+    <li>Hillbarn Theatre's next show (SpongeBob Musical by their teen conservatory) starts June 12, just past this window.</li>
+    <li>Pokemon League at Game Kastle Redwood City showed as Inactive on the official Play! Pokemon page at fetch time. Call (650) 362-3008 to confirm current Sunday play schedule.</li>
+  </ul>
+
+  <p style="margin-top:24px;">Generated May 19, 2026.</p>
+</footer>
+
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('#filters button');
+  const events = document.querySelectorAll('.event');
+  const days = document.querySelectorAll('h2.day');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      events.forEach(ev => {
+        const tags = ev.dataset.tags || '';
+        const match = filter === 'all' || tags.split(' ').includes(filter);
+        ev.style.display = match ? '' : 'none';
+      });
+
+      // Hide day headers that have no visible events under them
+      days.forEach(day => {
+        let sib = day.nextElementSibling;
+        let anyVisible = false;
+        while (sib && !sib.matches('h2.day')) {
+          if (sib.classList.contains('event') && sib.style.display !== 'none') {
+            anyVisible = true;
+            break;
+          }
+          // Handle ongoing-grid wrapper
+          if (sib.classList && sib.classList.contains('ongoing-grid')) {
+            const innerEvents = sib.querySelectorAll('.event');
+            innerEvents.forEach(ie => {
+              if (ie.style.display !== 'none') anyVisible = true;
+            });
+            if (anyVisible) break;
+          }
+          sib = sib.nextElementSibling;
+        }
+        day.style.display = anyVisible ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
